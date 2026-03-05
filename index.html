@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python DSA Cheatsheet — LeetCode Edition</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Syne:wght@400;600;700;800&display=swap');
+
+  :root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --surface2: #1a1a26;
+    --border: #2a2a3d;
+    --accent: #7c6aff;
+    --accent2: #ff6a9b;
+    --accent3: #6affb8;
+    --accent4: #ffb86a;
+    --text: #e8e8f0;
+    --muted: #888899;
+    --code-bg: #0d0d16;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    line-height: 1.6;
+    padding: 2rem 1rem;
+  }
+
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  header {
+    text-align: center;
+    padding: 3rem 0 2rem;
+    position: relative;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 600px; height: 300px;
+    background: radial-gradient(ellipse, rgba(124,106,255,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .tag {
+    display: inline-block;
+    background: rgba(124,106,255,0.15);
+    border: 1px solid rgba(124,106,255,0.4);
+    color: var(--accent);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    border-radius: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    background: linear-gradient(135deg, #fff 0%, var(--accent) 60%, var(--accent2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(480px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .card:hover {
+    border-color: rgba(124,106,255,0.4);
+    transform: translateY(-2px);
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface2);
+  }
+
+  .card-icon {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .card-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .card-body { padding: 1.25rem; }
+
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem;
+    overflow-x: auto;
+    margin: 0.75rem 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    line-height: 1.7;
+  }
+
+  .note {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin: 0.4rem 0;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .kw { color: #c792ea; }
+  .fn { color: #82aaff; }
+  .st { color: var(--accent3); }
+  .cm { color: #546e7a; font-style: italic; }
+  .nm { color: var(--accent4); }
+  .op { color: var(--accent2); }
+  .bi { color: #ffcb6b; }
+
+  .vs-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+  }
+  .vs-table th {
+    background: var(--surface2);
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+    color: var(--muted);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .vs-table td {
+    padding: 0.45rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .vs-table tr:last-child td { border-bottom: none; }
+  .js { color: var(--accent4); }
+  .py { color: var(--accent3); }
+
+  .pill {
+    display: inline-block;
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    margin: 0.1rem;
+  }
+  .pill-purple { background: rgba(124,106,255,0.2); color: var(--accent); border: 1px solid rgba(124,106,255,0.3); }
+  .pill-green  { background: rgba(106,255,184,0.1); color: var(--accent3); border: 1px solid rgba(106,255,184,0.25); }
+  .pill-pink   { background: rgba(255,106,155,0.1); color: var(--accent2); border: 1px solid rgba(255,106,155,0.25); }
+  .pill-yellow { background: rgba(255,184,106,0.1); color: var(--accent4); border: 1px solid rgba(255,184,106,0.25); }
+
+  .section-title {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 1rem 0 0.4rem;
+  }
+
+  .tip-box {
+    background: rgba(124,106,255,0.08);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 0.6rem 0.9rem;
+    font-size: 0.8rem;
+    color: #bbb;
+    margin-top: 0.75rem;
+  }
+  .tip-box strong { color: var(--accent); }
+
+  .full-width { grid-column: 1 / -1; }
+
+  footer {
+    text-align: center;
+    margin-top: 3rem;
+    color: var(--muted);
+    font-size: 0.75rem;
+  }
+
+  @media (max-width: 600px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="tag">🐍 LeetCode Edition</div>
+    <h1>Python DSA Cheatsheet</h1>
+    <p class="subtitle">Everything you need to solve LeetCode problems in Python — made for JS devs</p>
+  </header>
+
+  <div class="grid">
+
+    <!-- JS vs Python -->
+    <div class="card full-width">
+      <div class="card-header">
+        <div class="card-icon" style="background:rgba(255,184,106,0.15)">⚡</div>
+        <span class="card-title" style="color:var(--accent4)">JS → Python Quick Reference</span>
+      </div>
+      <div class="card-body">
+        <table class="vs-table">
+          <tr><th>Concept</th><th class="js">JavaScript</th><th class="py">Python</th></tr>
+          <tr><td>Variable</td><td class="js">const x = 5</td><td class="py">x = 5</td></tr>
+          <tr><td>Print</td><td class="js">console.log(x)</td><td class="py">print(x)</td></tr>
+          <tr><td>String template</td><td class="js">`Hello ${name}`</td><td class="py">f"Hello {name}"</td></tr>
+          <tr><td>Array / List</td><td class="js">const arr = [1,2,3]</td><td class="py">arr = [1,2,3]</td></tr>
+          <tr><td>Object / Dict</td><td class="js">const obj = {a: 1}</td><td class="py">obj = {"a": 1}</td></tr>
+          <tr><td>Array length</td><td class="js">arr.length</td><td class="py">len(arr)</td></tr>
+          <tr><td>Push to array</td><td class="js">arr.push(4)</td><td class="py">arr.append(4)</td></tr>
+          <tr><td>Pop from array</td><td class="js">arr.pop()</td><td class="py">arr.pop()</td></tr>
+          <tr><td>For loop</td><td class="js">for(let i=0; i&lt;n; i++)</td><td class="py">for i in range(n):</td></tr>
+          <tr><td>For..of</td><td class="js">for(const x of arr)</td><td class="py">for x in arr:</td></tr>
+          <tr><td>Map</td><td class="js">arr.map(x => x*2)</td><td class="py">[x*2 for x in arr]</td></tr>
+          <tr><td>Filter</td><td class="js">arr.filter(x => x>2)</td><td class="py">[x for x in arr if x>2]</td></tr>
+          <tr><td>Has key</td><td class="js">key in obj</td><td class="py">key in dict</td></tr>
+          <tr><td>Null check</td><td class="js">x === null</td><td class="py">x is None</td></tr>
+          <tr><td>Boolean</td><td class="js">true / false</td><td class="py">True / False</td></tr>
+          <tr><td>And / Or / Not</td><td class="js">&& / || / !</td><td class="py">and / or / not</td></tr>
+          <tr><td>Integer division</td><td class="js">Math.floor(a/b)</td><td class="py">a // b</td></tr>
+          <tr><td>Infinity</td><td class="js">Infinity / -Infinity</td><td class="py">float('inf') / float('-inf')</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- Lists / Arrays -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:rgba(106,255,184,0.1)">📋</div>
+        <span class="card-title" style="color:var(--accent3)">Lists (Arrays)</span>
+      </div>
+      <div class="card-body">
+<pre><span class="cm"># Create & basics</span>
+arr = [<span class="nm">1</span>, <span class="nm">2</span>, <span class="nm">3</span>, <span class="nm">4</span>, <span class="nm">5</span>]
+<span class="bi">len</span>(arr)          <span class="cm"># 5</span>
+arr[<span class="nm">0</span>]            <span class="cm"># 1 (first)</span>
+arr[-<span class="nm">1</span>]           <span class="cm"># 5 (last) ← super useful!</span>
+arr[<span class="nm">1</span>:<span class="nm">3</span>]          <span class="cm"># [2, 3] (slicing)</span>
+arr[:<span class="nm">:-1</span>]         <span class="cm"># reverse the list</span>
+
+<span class="cm"># Modify</span>
+arr.append(<span class="nm">6</span>)     <span class="cm"># add to end</span>
+arr.pop()          <span class="cm"># remove last</span>
+arr.pop(<span class="nm">0</span>)        <span class="cm"># remove at index 0</span>
+arr.insert(<span class="nm">1</span>, <span class="nm">99</span>) <span class="cm"># insert 99 at index 1</span>
+arr.sort()         <span class="cm"># sort ascending</span>
+arr.sort(reverse=<span class="kw">True</span>) <span class="cm"># sort descending</span>
+
+<span class="cm"># Useful tricks</span>
+<span class="bi">sorted</span>(arr)        <span class="cm"># returns new sorted list</span>
+<span class="bi">sum</span>(arr)           <span class="cm"># sum all elements</span>
+<span class="bi">min</span>(arr), <span class="bi">max</span>(arr) <span class="cm"># min/max</span>
+
+<span class="cm"># Enumerate (index + value)</span>
+<span class="kw">for</span> i, val <span class="kw">in</span> <span class="bi">enumerate</span>(arr):
+    <span class="bi">print</span>(i, val)  <span class="cm"># use this instead of arr[i]</span>
+
+<span class="cm"># Initialize array of zeros</span>
+zeros = [<span class="nm">0</span>] * <span class="nm">5</span>    <span class="cm"># [0, 0, 0, 0, 0]</span>
+matrix = [[<span class="nm">0</span>]*<span class="nm">3</span> <span class="kw">for</span> _ <span class="kw">in</span> <span class="bi">range</span>(<span class="nm">3</span>)]  <span class="cm"># 3x3 grid</span></pre>
+        <div class="tip-box"><strong>💡 Tip:</strong> <code>arr[-1]</code> for last element is something JS doesn't have — use it constantly in LeetCode!</div>
+      </div>
+    </div>
+
+    <!-- Hashmap / Dict -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:rgba(124,106,255,0.15)">🗂️</div>
+        <span class="card-title" style="color:var(--accent)">HashMap (Dict)</span>
+      </div>
+      <div class="card-body">
+<pre><span class="cm"># Create</span>
+d = {}
+d = {<span class="st">"a"</span>: <span class="nm">1</span>, <span class="st">"b"</span>: <span class="nm">2</span>}
+
+<span class="cm"># Get / Set</span>
+d[<span class="st">"a"</span>]              <span class="cm"># 1</span>
+d[<span class="st">"c"</span>] = <span class="nm">3</span>          <span class="cm"># add key</span>
+d.get(<span class="st">"x"</span>, <span class="nm">0</span>)      <span class="cm"># returns 0 if not found ← USE THIS</span>
+
+<span class="cm"># Check key exists</span>
+<span class="st">"a"</span> <span class="kw">in</span> d            <span class="cm"># True</span>
+
+<span class="cm"># Delete</span>
+<span class="kw">del</span> d[<span class="st">"a"</span>]
+
+<span class="cm"># Loop</span>
+<span class="kw">for</span> key <span class="kw">in</span> d:              <span class="cm"># keys</span>
+<span class="kw">for</span> val <span class="kw">in</span> d.values():    <span class="cm"># values</span>
+<span class="kw">for</span> k, v <span class="kw">in</span> d.items():   <span class="cm"># both</span>
+
+<span class="cm"># Count frequency (classic LeetCode pattern)</span>
+<span class="kw">from</span> collections <span class="kw">import</span> Counter
+freq = Counter([<span class="st">"a"</span>,<span class="st">"b"</span>,<span class="st">"a"</span>,<span class="st">"c"</span>,<span class="st">"a"</span>])
+<span class="cm"># Counter({'a': 3, 'b': 1, 'c': 1})</span>
+freq.most_common(<span class="nm">2</span>)  <span class="cm"># top 2 frequent</span>
+
+<span class="cm"># Default dict (no KeyError ever)</span>
+<span class="kw">from</span> collections <span class="kw">import</span> defaultdict
+dd = defaultdict(<span class="bi">int</span>)   <span class="cm"># default value = 0</span>
+dd[<span class="st">"x"</span>] += <span class="nm">1</span>           <span class="cm"># works without initializing!</span></pre>
+        <div class="tip-box"><strong>💡 Tip:</strong> <code>Counter</code> solves Valid Anagram, Top K Frequent, and many more in 2 lines. Import it always!</div>
+      </div>
+    </div>
+
+    <!-- HashSet -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:rgba(255,106,155,0.1)">🎯</div>
+        <span class="card-title" style="color:var(--accent2)">HashSet</span>
+      </div>
+      <div class="card-body">
+<pre><span class="cm"># Create</span>
+s = <span class="bi">set</span>()
+s = {<span class="nm">1</span>, <span class="nm">2</span>, <span class="nm">3</span>}
+
+<span class="cm"># Add / Remove</span>
+s.add(<span class="nm">4</span>)
+s.remove(<span class="nm">2</span>)
+s.discard(<span class="nm">99</span>)    <span class="cm"># no error if not found</span>
+
+<span class="cm"># Check membership — O(1)!</span>
+<span class="nm">3</span> <span class="kw">in</span> s             <span class="cm"># True</span>
+
+<span class="cm"># Convert list → set (remove duplicates)</span>
+arr = [<span class="nm">1</span>,<span class="nm">2</span>,<span class="nm">2</span>,<span class="nm">3</span>]
+unique = <span class="bi">set</span>(arr)  <span class="cm"># {1, 2, 3}</span>
+
+<span class="cm"># Contains Duplicate solution:</span>
+<span class="kw">def</span> <span class="fn">hasDuplicate</span>(nums):
+    <span class="kw">return</span> <span class="bi">len</span>(nums) != <span class="bi">len</span>(<span class="bi">set</span>(nums))</pre>
+        <div class="tip-box"><strong>💡 Tip:</strong> Whenever you need O(1) lookup, use a set. "Have I seen this before?" = set problem.</div>
+      </div>
+    </div>
+
+    <!-- String -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:rgba(255,184,106,0.1)">🔤</div>
+        <span class="card-title" style="color:var(--accent4)">Strings</span>
+      </div>
+      <div class="card-body">
+<pre><span class="cm"># Basics</span>
+s = <span class="st">"hello"</span>
+<span class="bi">len</span>(s)             <span class="cm"># 5</span>
+s[<span class="nm">0</span>]               <span class="cm"># 'h'</span>
+s[-<span class="nm">1</span>]              <span class="cm"># 'o'</span>
+s[<span class="nm">1</span>:<span class="nm">3</span>]             <span class="cm"># 'el'</span>
+s[::-<span class="nm">1</span>]            <span class="cm"># 'olleh' (reverse)</span>
+
+<span class="cm"># Methods</span>
+s.upper()          <span class="cm"># 'HELLO'</span>
+s.lower()          <span class="cm"># 'hello'</span>
+s.split(<span class="st">","</span>)       <span class="cm"># split by comma</span>
+<span class="st">","</span>.join([<span class="st">"a"</span>,<span class="st">"b"</span>]) <span class="cm"># 'a,b'</span>
+s.replace(<span class="st">"l"</span>,<span class="st">"r"</span>) <span class="cm"># 'herro'</span>
+s.strip()          <span class="cm"># remove whitespace</span>
+s.isalpha()        <span class="cm"># all letters?</span>
+s.isdigit()        <span class="cm"># all digits?</span>
+s.isalnum()        <span class="cm"># alphanumeric?</span>
+
+<span class="cm"># IMPORTANT: strings are immutable!</span>
+<span class="cm"># Build strings with list then join:</span>
+result = []
+<span class="kw">for</span> c <span class="kw">in</span> s:
+    result.append(c.upper())
+<span class="st">""</span>.join(result)    <span class="cm"># much faster than s += c</span>
+
+<span class="cm"># Char to ASCII and back</span>
+<span class="bi">ord</span>(<span class="st">'a'</span>)           <span class="cm"># 97</span>
+<span class="bi">chr</span>(<span class="nm">97</span>)            <span class="cm"># 'a'</span></pre>
+      </div>
+    </div>
+
+    <!-- Stack & Queue -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:rgba(124,106,255,0.15)">📚</div>
+        <span class="card-title" style="color:var(--accent)">Stack & Queue</span>
+      </div>
+      <div class="card-body">
+<pre><span class="cm"># Stack — use a list</span>
+stack = []
+stack.append(<span class="nm">1</span>)    <span class="cm"># push</span>
+stack.append(<span class="nm">2</span>)
+stack.pop()        <span class="cm"># pop → 2 (LIFO)</span>
+stack[-<span class="nm">1</span>]          <span class="cm"># peek top</span>
+
+<span class="cm"># Queue — use deque (NOT a list, O(1) popleft)</span>
+<span class="kw">from</span> collections <span class="kw">import</span> deque
+q = deque()
+q.append(<span class="nm">1</span>)        <span class="cm"># enqueue right</span>
+q.appendleft(<span class="nm">0</span>)   <span class="cm"># enqueue left</span>
+q.popleft()        <span class="cm"># dequeue → 0 (FIFO)</span>
+q.pop()            <span class="cm"># dequeue right</span>
+
+<span class="cm"># Deque as sliding window</span>
+dq = deque([<span class="nm">1</span>,<span class="nm">2</span>,<span class="nm">3</span>])
+<span class="bi">len</span>(dq)            <span class="cm"># 3</span>
+dq[<span class="nm">0</span>]              <span class="cm"># peek front</span>
+dq[-<span class="nm">1</span>]             <span class="cm"># peek back</span></pre>
+        <div class="tip-box"><strong>💡 Tip:</strong> <strong>Stack</strong> = valid parentheses, next greater element. <strong>Queue</strong> = BFS, level order traversal. Always use <code>deque</code> for queue!</div>
+      </div>
+    </div>
+
+    <!-- Two Pointers & Sliding Window -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:rgba(106,255,184,0.1)">👆</div>
+        <span class="card-title" style="color:var(--accent3)">Two Pointers & Sliding Window</span>
+      </div>
+      <div class="card-body">
+<pre><span class="cm"># Two Pointers template</span>
+<span class="kw">def</span> <span class="fn">twoPointers</span>(arr):
+    left, right = <span class="nm">0</span>, <span class="bi">len</span>(arr) - <span class="nm">1</span>
+    <span class="kw">while</span> left &lt; right:
+        <span class="cm"># do something with arr[left], arr[right]</span>
+        <span class="kw">if</span> condition:
+            left += <span class="nm">1</span>
+        <span class="kw">else</span>:
+            right -= <span class="nm">1</span>
+
+<span class="cm"># Sliding Window — fixed size</span>
+<span class="kw">def</span> <span class="fn">fixedWindow</span>(arr, k):
+    window_sum = <span class="bi">sum</span>(arr[:k])
+    max_sum = window_sum
+    <span class="kw">for</span> i <span class="kw">in</span> <span class="bi">range</span>(k, <span class="bi">len</span>(arr)):
+        window_sum += arr[i] - arr[i - k]
+        max_sum = <span class="bi">max</span>(max_sum, window_sum)
+    <span class="kw">return</span> max_sum
+
+<span class="cm"># Sliding Window — variable size</span>
+<span class="kw">def</span> <span class="fn">varWindow</span>(arr):
+    left = <span class="nm">0</span>
+    result = <span class="nm">0</span>
+    seen = <span class="bi">set</span>()
+    <span class="kw">for</span> right <span class="kw">in</span> <span class="bi">range</span>(<span class="bi">len</span>(arr)):
+        <span class="kw">while</span> arr[right] <span class="kw">in</span> seen:   <span class="cm"># shrink</span>
+            seen.remove(arr[left])
+            left += <span class="nm">1</span>
+        seen.add(arr[right])
+        result = <span class="bi">max</span>(result, right - left + <span class="nm">1</span>)
+    <span class="kw">return</span> result</pre>
+      </div>
+    </div>
+
+    <!-- Binary Search -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:rgba(255,106,155,0.1)">🔍</div>
+        <span class="card-title" style="color:var(--accent2)">Binary Search</span>
+      </div>
+      <div class="card-body">
+<pre><span class="cm"># Classic Binary Search</span>
+<span class="kw">def</span> <span class="fn">binarySearch</span>(nums, target):
+    left, right = <span class="nm">0</span>, <span class="bi">len</span>(nums) - <span class="nm">1</span>
+    <span class="kw">while</span> left &lt;= right:
+        mid = (left + right) <span class="op">//</span> <span class="nm">2</span>   <span class="cm"># integer division!</span>
+        <span class="kw">if</span> nums[mid] == target:
+            <span class="kw">return</span> mid
+        <span class="kw">elif</span> nums[mid] &lt; target:
+            left = mid + <span class="nm">1</span>
+        <span class="kw">else</span>:
+            right = mid - <span class="nm">1</span>
+    <span class="kw">return</span> -<span class="nm">1</span>
+
+<span class="cm"># Python's built-in bisect (saves time)</span>
+<span class="kw">import</span> bisect
+arr = [<span class="nm">1</span>, <span class="nm">3</span>, <span class="nm">5</span>, <span class="nm">7</span>, <span class="nm">9</span>]
+bisect.bisect_left(arr, <span class="nm">5</span>)   <span class="cm"># index where 5 would go (left)</span>
+bisect.bisect_right(arr, <span class="nm">5</span>)  <span class="cm"># index after 5</span>
+bisect.insort(arr, <span class="nm">6</span>)        <span class="cm"># insert 6 in sorted position</span></pre>
+        <div class="tip-box"><strong>💡 Tip:</strong> <code>mid = (left + right) // 2</code> — always use <code>//</code> for integer division. No <code>Math.floor</code> needed!</div>
+      </div>
+    </div>
+
+    <!-- Linked List -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:rgba(255,184,106,0.1)">🔗</div>
+        <span class="card-title" style="color:var(--accent4)">Linked List</span>
+      </div>
+      <div class="card-body">
+<pre><span class="cm"># LeetCode gives you this class already</span>
+<span class="kw">class</span> <span class="fn">ListNode</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="kw">self</span>, val=<span class="nm">0</span>, next=<span class="kw">None</span>):
+        <span class="kw">self</span>.val = val
+        <span class="kw">self</span>.next = next
+
+<span class="cm"># Traverse</span>
+curr = head
+<span class="kw">while</span> curr:
+    <span class="bi">print</span>(curr.val)
+    curr = curr.next
+
+<span class="cm"># Fast & Slow pointer (cycle detection)</span>
+slow = fast = head
+<span class="kw">while</span> fast <span class="kw">and</span> fast.next:
+    slow = slow.next
+    fast = fast.next.next
+    <span class="kw">if</span> slow == fast:
+        <span class="kw">return</span> <span class="kw">True</span>  <span class="cm"># cycle found!</span>
+
+<span class="cm"># Reverse a linked list</span>
+prev = <span class="kw">None</span>
+curr = head
+<span class="kw">while</span> curr:
+    nxt = curr.next
+    curr.next = prev
+    prev = curr
+    curr = nxt
+<span class="kw">return</span> prev  <span class="cm"># new head</span>
+
+<span class="cm"># Dummy node trick (simplifies edge cases)</span>
+dummy = ListNode(<span class="nm">0</span>)
+dummy.next = head</pre>
+      </div>
+    </div>
+
+    <!-- Trees -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:rgba(106,255,184,0.1)">🌳</div>
+        <span class="card-title" style="color:var(--accent3)">Trees & Recursion</span>
+      </div>
+      <div class="card-body">
+<pre><span class="cm"># LeetCode gives you this</span>
+<span class="kw">class</span> <span class="fn">TreeNode</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="kw">self</span>, val=<span class="nm">0</span>):
+        <span class="kw">self</span>.val = val
+        <span class="kw">self</span>.left = <span class="kw">None</span>
+        <span class="kw">self</span>.right = <span class="kw">None</span>
+
+<span class="cm"># DFS — Inorder (Left Root Right)</span>
+<span class="kw">def</span> <span class="fn">inorder</span>(root):
+    <span class="kw">if not</span> root: <span class="kw">return</span>
+    inorder(root.left)
+    <span class="bi">print</span>(root.val)
+    inorder(root.right)
+
+<span class="cm"># BFS — Level order (uses queue)</span>
+<span class="kw">from</span> collections <span class="kw">import</span> deque
+<span class="kw">def</span> <span class="fn">bfs</span>(root):
+    <span class="kw">if not</span> root: <span class="kw">return</span>
+    q = deque([root])
+    <span class="kw">while</span> q:
+        node = q.popleft()
+        <span class="bi">print</span>(node.val)
+        <span class="kw">if</span> node.left:  q.append(node.left)
+        <span class="kw">if</span> node.right: q.append(node.right)
+
+<span class="cm"># Max depth (classic recursive)</span>
+<span class="kw">def</span> <span class="fn">maxDepth</span>(root):
+    <span class="kw">if not</span> root: <span class="kw">return</span> <span class="nm">0</span>
+    <span class="kw">return</span> <span class="nm">1</span> + <span class="bi">max</span>(maxDepth(root.left),
+                    maxDepth(root.right))</pre>
+      </div>
+    </div>
+
+    <!-- Useful Python Tricks -->
+    <div class="card full-width">
+      <div class="card-header">
+        <div class="card-icon" style="background:rgba(124,106,255,0.15)">✨</div>
+        <span class="card-title" style="color:var(--accent)">Python Tricks That Win LeetCode</span>
+      </div>
+      <div class="card-body">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+<pre style="margin:0"><span class="cm"># Swap without temp variable</span>
+a, b = b, a
+
+<span class="cm"># Multiple assignment</span>
+x, y, z = <span class="nm">1</span>, <span class="nm">2</span>, <span class="nm">3</span>
+
+<span class="cm"># Min/Max with default</span>
+<span class="bi">min</span>(a, b, c)
+<span class="bi">max</span>(arr, key=<span class="kw">lambda</span> x: x[<span class="nm">1</span>])
+
+<span class="cm"># Zip two lists</span>
+<span class="kw">for</span> a, b <span class="kw">in</span> <span class="bi">zip</span>(list1, list2):
+    <span class="bi">print</span>(a, b)
+
+<span class="cm"># Any / All</span>
+<span class="bi">any</span>(x &gt; <span class="nm">0</span> <span class="kw">for</span> x <span class="kw">in</span> arr)   <span class="cm"># any positive?</span>
+<span class="bi">all</span>(x &gt; <span class="nm">0</span> <span class="kw">for</span> x <span class="kw">in</span> arr)   <span class="cm"># all positive?</span>
+
+<span class="cm"># Ternary operator</span>
+val = <span class="nm">1</span> <span class="kw">if</span> condition <span class="kw">else</span> <span class="nm">0</span></pre>
+<pre style="margin:0"><span class="cm"># Range tricks</span>
+<span class="bi">range</span>(<span class="nm">5</span>)         <span class="cm"># 0,1,2,3,4</span>
+<span class="bi">range</span>(<span class="nm">1</span>,<span class="nm">6</span>)       <span class="cm"># 1,2,3,4,5</span>
+<span class="bi">range</span>(<span class="nm">5</span>,<span class="nm">0</span>,-<span class="nm">1</span>)   <span class="cm"># 5,4,3,2,1 (reverse!)</span>
+
+<span class="cm"># Heap (min-heap by default)</span>
+<span class="kw">import</span> heapq
+h = [<span class="nm">3</span>,<span class="nm">1</span>,<span class="nm">4</span>,<span class="nm">1</span>,<span class="nm">5</span>]
+heapq.heapify(h)
+heapq.heappush(h, <span class="nm">2</span>)
+heapq.heappop(h)  <span class="cm"># returns min</span>
+
+<span class="cm"># Max-heap trick (negate values)</span>
+heapq.heappush(h, -val)
+-heapq.heappop(h)  <span class="cm"># negate back</span>
+
+<span class="cm"># Sort by custom key</span>
+arr.sort(key=<span class="kw">lambda</span> x: x[<span class="nm">1</span>])</pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pattern Map -->
+    <div class="card full-width">
+      <div class="card-header">
+        <div class="card-icon" style="background:rgba(255,106,155,0.1)">🗺️</div>
+        <span class="card-title" style="color:var(--accent2)">Problem → Pattern Cheatmap</span>
+      </div>
+      <div class="card-body">
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0.75rem;margin-top:0.5rem">
+          <div>
+            <div class="section-title">Array / Search</div>
+            <span class="pill pill-green">Duplicates → Set</span>
+            <span class="pill pill-green">Two Sum → HashMap</span>
+            <span class="pill pill-green">Sorted array → Two Pointers</span>
+            <span class="pill pill-green">Find in sorted → Binary Search</span>
+          </div>
+          <div>
+            <div class="section-title">Substring / Subarray</div>
+            <span class="pill pill-purple">Max/Min subarray → Sliding Window</span>
+            <span class="pill pill-purple">Unique chars → Sliding Window + Set</span>
+            <span class="pill pill-purple">Anagram check → Counter</span>
+          </div>
+          <div>
+            <div class="section-title">Stack / Queue</div>
+            <span class="pill pill-pink">Brackets valid → Stack</span>
+            <span class="pill pill-pink">Next greater → Monotonic Stack</span>
+            <span class="pill pill-pink">Level order → Queue (BFS)</span>
+          </div>
+          <div>
+            <div class="section-title">Linked List</div>
+            <span class="pill pill-yellow">Cycle detect → Fast & Slow</span>
+            <span class="pill pill-yellow">Middle of list → Fast & Slow</span>
+            <span class="pill pill-yellow">Merge → Dummy node</span>
+          </div>
+          <div>
+            <div class="section-title">Trees</div>
+            <span class="pill pill-green">Path/Depth → DFS (Recursion)</span>
+            <span class="pill pill-green">Level by level → BFS</span>
+            <span class="pill pill-green">BST search → Binary Search</span>
+          </div>
+          <div>
+            <div class="section-title">Math Tricks</div>
+            <span class="pill pill-purple">Even/Odd → n % 2</span>
+            <span class="pill pill-purple">Integer div → //</span>
+            <span class="pill pill-purple">Negative mod → abs()</span>
+            <span class="pill pill-purple">Overflow safe → Python ints are ∞</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer style="margin-top:2.5rem;padding-bottom:2rem">
+    Made for Jagrut 🚀 — Solve DSA in Python, ship projects in JS. You've got this bro 💪
+  </footer>
+
+</div>
+</body>
+</html>
